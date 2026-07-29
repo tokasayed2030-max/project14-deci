@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Studio · Employee Card</title>
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    /* ----- card ----- */
+    #card {
+      width: 360px;
+      max-width: 100%;
+      background: white;
+      text-align: center;
+      padding: 2rem 1.5rem 1.8rem;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+      transition: background-color 0.25s ease, box-shadow 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(2px);
+    }
+
+    #card:hover {
+      box-shadow: 0 28px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    /* ----- image ----- */
+    #profileImage {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 4px solid white;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s;
+      background: #f0f4fa;
+    }
+
+    #profileImage:hover {
+      transform: scale(1.02);
+    }
+
+    /* ----- typography ----- */
+    #name {
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #0b1b2f;
+      margin-top: 0.2rem;
+    }
+
+    #job {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      margin: 0.5rem 0 0.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    #bio {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #1e2f44;
+      margin: 0.5rem 0 1.5rem;
+      padding: 0 0.2rem;
+      min-height: 4.5rem;
+    }
+
+    /* ----- button group ----- */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 0.25rem;
+    }
+
+    button {
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+      transition: all 0.15s ease;
+      flex: 1 1 auto;
+      min-width: 100px;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 14px rgba(37, 99, 235, 0.3);
+      background: #1d4ed8;
+    }
+
+    button:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    #disableBtn {
+      background: #475569;
+      box-shadow: 0 4px 8px rgba(71, 85, 105, 0.2);
+    }
+
+    #disableBtn:hover {
+      background: #334155;
+      box-shadow: 0 8px 14px rgba(71, 85, 105, 0.3);
+    }
+
+    /* extra controls (timer, search) */
+    .extra-controls {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      padding-top: 1.4rem;
+    }
+
+    .extra-controls button {
+      background: #e2e8f0;
+      color: #1e293b;
+      box-shadow: none;
+      font-weight: 500;
+      min-width: 70px;
+      flex: 0 1 auto;
+    }
+
+    .extra-controls button:hover {
+      background: #cbd5e1;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    #searchInput {
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #d1d9e6;
+      font-size: 0.9rem;
+      flex: 1 0 150px;
+      background: white;
+      transition: border 0.15s;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    #searchFeedback {
+      font-size: 0.85rem;
+      color: #2563eb;
+      margin-top: 0.4rem;
+      min-height: 1.8rem;
+      width: 100%;
+      font-weight: 500;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      #card { padding: 1.5rem 1rem; }
+      #profileImage { width: 120px; height: 120px; }
+      button { min-width: 80px; font-size: 0.8rem; padding: 0.6rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MAIN CARD -->
+  <div id="card">
+    <img id="profileImage" src="https://i.pravatar.cc/300?img=1" alt="Profile">
+    <h2 id="name">Sarah Johnson</h2>
+    <h4 id="job">Frontend Developer</h4>
+    <p id="bio">Passionate about building responsive web applications.</p>
+
+    <div class="btn-group">
+      <button id="nextBtn">⏩ Next Profile</button>
+      <button id="disableBtn">⛔ Disable Updates</button>
+    </div>
+
+    <!-- extra features: timer, search, event bubbling demo -->
+    <div class="extra-controls">
+      <button id="toggleTimerBtn">▶ Auto</button>
+      <input type="text" id="searchInput" placeholder="Search by name..." aria-label="Search profile">
+      <div id="searchFeedback">🔍 type a name</div>
+    </div>
+    <div style="margin-top: 0.5rem; font-size:0.7rem; color:#94a3b8;">
+      click card background → console log (bubbling)
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- DOM refs ----------
+      const card = document.getElementById('card');
+      const image = document.getElementById('profileImage');
+      const nameEl = document.getElementById('name');
+      const jobEl = document.getElementById('job');
+      const bioEl = document.getElementById('bio');
+      const nextBtn = document.getElementById('nextBtn');
+      const disableBtn = document.getElementById('disableBtn');
+      const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+      const searchInput = document.getElementById('searchInput');
+      const searchFeedback = document.getElementById('searchFeedback');
+
+      // ---------- DATA ----------
+      const employees = [
+        {
+          name: "Sarah Johnson",
+          job: "Frontend Developer",
+          bio: "Passionate about building responsive web applications.",
+          image: "https://i.pravatar.cc/300?img=1",
+          color: "#ffffff"
+        },
+        {
+          name: "David Miller",
+          job: "UI/UX Designer",
+          bio: "Creative designer focused on user experience.",
+          image: "https://i.pravatar.cc/300?img=12",
+          color: "#DBEAFE"
+        },
+        {
+          name: "Emily Brown",
+          job: "Backend Developer",
+          bio: "Enjoys building secure and scalable APIs.",
+          image: "https://i.pravatar.cc/300?img=25",
+          color: "#DCFCE7"
+        },
+        {
+          name: "James Wilson",
+          job: "DevOps Engineer",
+          bio: "Automating infrastructure with a cloud-first mindset.",
+          image: "https://i.pravatar.cc/300?img=33",
+          color: "#FEE2E2"
+        },
+        {
+          name: "Mia Chen",
+          job: "Full Stack Developer",
+          bio: "Loves bridging frontend and backend with elegance.",
+          image: "https://i.pravatar.cc/300?img=45",
+          color: "#E0E7FF"
+        }
+      ];
+
+      let currentIndex = 0;
+      let timerInterval = null;
+      let isAutoEnabled = false;
+
+      // ---------- display function ----------
+      function displayProfile() {
+        const emp = employees[currentIndex];
+        nameEl.textContent = emp.name;
+        jobEl.textContent = emp.job;
+        bioEl.textContent = emp.bio;
+        image.setAttribute('src', emp.image);
+        card.style.backgroundColor = emp.color;
+        // also update search feedback if input is empty or matching
+        const query = searchInput.value.trim().toLowerCase();
+        if (query === '') {
+          searchFeedback.textContent = '🔍 type a name';
+        } else {
+          const match = employees.some(e => e.name.toLowerCase().includes(query));
+          searchFeedback.textContent = match ? '✅ match found' : '❌ no match';
+        }
+      }
+
+      // ---------- next profile (with loop) ----------
+      function nextProfile() {
+        currentIndex = (currentIndex + 1) % employees.length;
+        displayProfile();
+        // console log from second listener (attached separately)
+        // but we also log here for clarity – the second listener is independent
+        console.log(`[nextProfile] moved to index ${currentIndex}`);
+      }
+
+      // ---------- named listener for removal ----------
+      function nextProfileHandler() {
+        nextProfile();
+      }
+
+      // ---------- attach listeners ----------
+      // 1) primary update listener (named)
+      nextBtn.addEventListener('click', nextProfileHandler);
+
+      // 2) second independent listener (console log)
+      function consoleLogger() {
+        console.log('🔔 Profile Updated! (from second listener)');
+      }
+      nextBtn.addEventListener('click', consoleLogger);
+
+      // ---------- disable button: remove ONLY the update listener ----------
+      disableBtn.addEventListener('click', function disableUpdates() {
+        nextBtn.removeEventListener('click', nextProfileHandler);
+        console.log('⛔ Profile updates disabled (removed nextProfileHandler)');
+        // visual feedback
+        disableBtn.textContent = '⛔ Disabled';
+        disableBtn.style.opacity = '0.6';
+        disableBtn.style.cursor = 'default';
+        // but keep console logger active
+        console.log('ℹ️ console logger still attached');
+      });
+
+      // ---------- extra: timer (auto cycle) ----------
+      function toggleTimer() {
+        if (isAutoEnabled) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          isAutoEnabled = false;
+          toggleTimerBtn.textContent = '▶ Auto';
+          toggleTimerBtn.style.background = '#e2e8f0';
+          toggleTimerBtn.style.color = '#1e293b';
+          console.log('⏹ Auto-cycle stopped');
+        } else {
+          // start timer
+          timerInterval = setInterval(() => {
+            // only if the update listener is still attached? we check by trying to call nextProfile
+            // but we want to cycle only if updates are not disabled -> we call nextProfile directly
+            // but nextProfileHandler might be removed, so we check if it's still active.
+            // we can call nextProfile directly, but it will also log.
+            // to respect the "disable" we check if the listener is still there.
+            // we can use a flag or check if the button still has the listener.
+            // simpler: we keep a separate function that calls nextProfile if not disabled.
+            // But we want to respect the disable: if removeEventListener was called, we should not update.
+            // we can use a flag 'updatesEnabled' or check if the listener exists.
+            // we'll use a simple flag: updatesEnabled
+            if (window._updatesEnabled !== false) {
+              nextProfile();
+            } else {
+              console.log('⏸ Auto-cycle paused (updates disabled)');
+            }
+          }, 3000);
+          isAutoEnabled = true;
+          toggleTimerBtn.textContent = '⏹ Stop';
+          toggleTimerBtn.style.background = '#ef4444';
+          toggleTimerBtn.style.color = 'white';
+          console.log('▶ Auto-cycle started (every 3s)');
+        }
+      }
+
+      toggleTimerBtn.addEventListener('click', toggleTimer);
+
+      // enable/disable flag for timer (respect disable button)
+      // we set a global flag that timer checks
+      window._updatesEnabled = true;
+
+      // override disableBtn to also set flag
+      const originalDisable = disableBtn._listeners ? null : null;
+      // we patch the disable click to also set flag false
+      disableBtn.addEventListener('click', function setFlag() {
+        window._updatesEnabled = false;
+        console.log('🚫 updatesEnabled = false');
+      });
+
+      // also we need to re-enable if we want? we can add a hidden way: double click on card? 
+      // we add a "enable" via double click on card (extra interaction)
+      card.addEventListener('dblclick', function enableUpdates() {
+        // re-attach the listener if it was removed
+        // but we need to avoid duplicate listeners.
+        // we check if it's already attached by trying to remove then add.
+        // simplest: we can just re-add, but it may create duplicates.
+        // we'll do a safe re-attach: remove and add.
+        nextBtn.removeEventListener('click', nextProfileHandler);
+        nextBtn.addEventListener('click', nextProfileHandler);
+        window._updatesEnabled = true;
+        disableBtn.textContent = '⛔ Disable Updates';
+        disableBtn.style.opacity = '1';
+        disableBtn.style.cursor = 'pointer';
+        console.log('♻️ Updates re-enabled (double click card)');
+      });
+
+      // ---------- search with real-time validation ----------
+      searchInput.addEventListener('input', function searchHandler() {
+        const query = this.value.trim().toLowerCase();
+        if (query === '') {
+          searchFeedback.textContent = '🔍 type a name';
+          return;
+        }
+        const match = employees.some(e => e.name.toLowerCase().includes(query));
+        if (match) {
+          searchFeedback.textContent = '✅ match found';
+          searchFeedback.style.color = '#16a34a';
+        } else {
+          searchFeedback.textContent = '❌ no match';
+          searchFeedback.style.color = '#dc2626';
+        }
+        // extra: if match exactly, jump to that profile? (optional)
+        const exact = employees.findIndex(e => e.name.toLowerCase() === query);
+        if (exact !== -1) {
+          currentIndex = exact;
+          displayProfile();
+          searchFeedback.textContent = '✅ jumped to profile';
+          searchFeedback.style.color = '#2563eb';
+        }
+      });
+
+      // ---------- window resize interaction ----------
+      window.addEventListener('resize', function resizeLogger() {
+        console.log(`📐 window resized: ${window.innerWidth}x${window.innerHeight}`);
+      });
+
+      // ---------- event delegation & bubbling (card click) ----------
+      card.addEventListener('click', function cardClick(e) {
+        // if the click target is the card itself (not a button/input)
+        if (e.target === card || e.target.id === 'card') {
+          console.log('🫧 Bubbling: card background clicked');
+        } else {
+          console.log(`🫧 Bubbling: clicked on ${e.target.tagName} (inside card)`);
+        }
+      });
+
+      // extra: keyboard interaction (press 'n' for next)
+      document.addEventListener('keydown', function keyHandler(e) {
+        if (e.key === 'n' || e.key === 'N') {
+          if (window._updatesEnabled !== false) {
+            nextProfile();
+            console.log('⌨️ keyboard "n" pressed → next profile');
+          } else {
+            console.log('⌨️ keyboard "n" ignored (updates disabled)');
+          }
+        }
+        if (e.key === 't' || e.key === 'T') {
+          toggleTimer();
+          console.log('⌨️ keyboard "t" toggled auto');
+        }
+      });
+
+      // ---------- initial render ----------
+      displayProfile();
+      window._updatesEnabled = true;
+      console.log('✅ Profile Studio ready');
+    })();
+  </script>
+</body>
+</html>
